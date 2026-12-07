@@ -103,6 +103,8 @@ void cpu_execute(struct CPU *cpu, bool dump, bool print_regs, bool print_memory,
       printf("cpu_execute(): z: %02X, n: %02X, h: %02X, c: %02X\n",
              cpu_check_flag(cpu, flag_z), cpu_check_flag(cpu, flag_n),
              cpu_check_flag(cpu, flag_h), cpu_check_flag(cpu, flag_c));
+      printf("cpu_execute(): ie: %02X, if: %02X, ime: %i\n", cpu->ie_r, cpu->if_r, cpu->ime);
+
 
       printf("\n");
       printf("cpu_execute(): Link port state: 0x%02X\n", cpu->lp->lp_ctr);
@@ -110,7 +112,7 @@ void cpu_execute(struct CPU *cpu, bool dump, bool print_regs, bool print_memory,
     }
 
     if (print_memory) {
-      for (uint16_t i = 0x8000; i < 0xFFFF; i++) {
+      for (uint16_t i = 0x0000; i < 0xFFFF; i++) {
         printf("%02X: 0x%02X ", i, read_memory8(cpu, i));
       }
       printf("\n");
@@ -468,9 +470,9 @@ void cpu_execute(struct CPU *cpu, bool dump, bool print_regs, bool print_memory,
         printf("LD (HL+), A\n");
 
 
-      cpu_inc_reg16(cpu, hl, 1);
       cpu_ld_mem8(cpu, cpu_read_reg16(cpu, hl),
                   cpu->registers[a]);
+      cpu_inc_reg16(cpu, hl, 1);
 
       cpu->pc++;
     }
@@ -557,9 +559,10 @@ void cpu_execute(struct CPU *cpu, bool dump, bool print_regs, bool print_memory,
       if (dump)
         printf("LD A, (HL+)\n");
 
-      cpu_inc_reg16(cpu, hl, 1);
       cpu_ld_reg8(cpu, a,
                   read_memory8(cpu, cpu_read_reg16(cpu, hl)));
+
+      cpu_inc_reg16(cpu, hl, 1);
 
       cpu->pc++;
     }
@@ -641,9 +644,10 @@ void cpu_execute(struct CPU *cpu, bool dump, bool print_regs, bool print_memory,
       if (dump)
         printf("LD (HL-), A\n");
 
-      cpu_dec_reg16(cpu, hl, 1);
       cpu_ld_mem8(cpu, cpu_read_reg16(cpu, hl),
                   cpu->registers[a]);
+      cpu_dec_reg16(cpu, hl, 1);
+
       cpu->pc++;
     }
 
@@ -727,10 +731,10 @@ void cpu_execute(struct CPU *cpu, bool dump, bool print_regs, bool print_memory,
       if (dump)
         printf("LD A, (HL-)\n");
 
-      cpu_dec_reg16(cpu, hl, 1);
       cpu_ld_reg8(
           cpu, a,
           read_memory8(cpu, cpu_read_reg16(cpu, hl)));
+      cpu_dec_reg16(cpu, hl, 1);
 
       cpu->pc++;
     }

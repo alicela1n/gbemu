@@ -131,17 +131,26 @@ void cpu_ld_reg16(struct CPU *cpu, uint16_t r, uint16_t n) {
  */
 void cpu_inc_reg8(struct CPU *cpu, uint8_t r, uint8_t n) {
   cpu->registers[r] += n;
+  cpu_set_flag(cpu, flag_z, (cpu->registers[r] & 0xFF) == 0);
+  cpu_set_flag(cpu, flag_n, false);
+  cpu_set_flag(cpu, flag_h, (cpu->registers[r] & 0xF0) == 0);
 }
 
 void cpu_inc_mem8(struct CPU *cpu, uint8_t addr, uint8_t n) {
   uint8_t val = read_memory8(cpu, addr);
-  val += n;
+  val += n & 0xFF;
   write_memory8(cpu, val, addr);
+  cpu_set_flag(cpu, flag_z, (val & 0xFF) == 0);
+  cpu_set_flag(cpu, flag_n, false);
+  cpu_set_flag(cpu, flag_h, (val & 0xF0) == 0);
 }
 
 void cpu_dec_mem8(struct CPU *cpu, uint8_t addr, uint8_t n) {
   uint8_t val = read_memory8(cpu, addr);
-  val -= n;
+  val -= n & 0xFF;
+  cpu_set_flag(cpu, flag_z, (val & 0xFF) == 0);
+  cpu_set_flag(cpu, flag_n, true);
+  cpu_set_flag(cpu, flag_h, (val & 0xF0) == 0);
   write_memory8(cpu, val, addr);
 }
 
@@ -149,7 +158,7 @@ void cpu_dec_mem8(struct CPU *cpu, uint8_t addr, uint8_t n) {
  */
 void cpu_inc_reg16(struct CPU *cpu, uint16_t r, uint16_t n) {
   uint16_t val = cpu_read_reg16(cpu, r);
-  val += n;
+  val += n & 0xffff;
 
   cpu_ld_reg16(cpu, r, val);
 }
@@ -157,7 +166,10 @@ void cpu_inc_reg16(struct CPU *cpu, uint16_t r, uint16_t n) {
 /* cpu_dec_reg8(): Decrement 8 bit register
  */
 void cpu_dec_reg8(struct CPU *cpu, uint8_t r, uint8_t n) {
-  cpu->registers[r] -= n;
+  cpu->registers[r] -= n & 0xFF;
+  cpu_set_flag(cpu, flag_z, (cpu->registers[r] & 0xFF) == 0);
+  cpu_set_flag(cpu, flag_n, true);
+  cpu_set_flag(cpu, flag_h, (cpu->registers[r] & 0xF0) == 0);
 }
 
 /* cpu_dec_reg16(): Decrement 16 bit register or register pair
@@ -165,7 +177,7 @@ void cpu_dec_reg8(struct CPU *cpu, uint8_t r, uint8_t n) {
 void cpu_dec_reg16(struct CPU *cpu, uint16_t r, uint16_t n) {
   uint16_t val = cpu_read_reg16(cpu, r);
 
-  val -= n;
+  val -= n & 0xFFFF;
   cpu_ld_reg16(cpu, r, val);
 }
 

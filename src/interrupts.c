@@ -33,10 +33,12 @@ void handle_interrupts(struct CPU *cpu) {
   uint8_t irq_flags = (cpu->if_r & cpu->ie_r);
 
   if (cpu->ime) {
+    cpu->ime = false;
     if (irq_flags & int_vblank) {
       cpu_push(cpu, cpu->pc);
       cpu->pc = 0x0040;
       cpu_set_ie_flag(cpu, int_vblank, false);
+      cpu->ime = true;
       return;
     }
 
@@ -44,6 +46,7 @@ void handle_interrupts(struct CPU *cpu) {
       cpu_push(cpu, cpu->pc);
       cpu->pc = 0x0048;
       cpu_set_ie_flag(cpu, int_lcd, false);
+      cpu->ime = true;
       return;
     }
 
@@ -51,6 +54,7 @@ void handle_interrupts(struct CPU *cpu) {
       cpu_push(cpu, cpu->pc);
       cpu->pc = 0x0050;
       cpu_set_ie_flag(cpu, int_timer, false);
+      cpu->ime = true;
       return;
     }
     
@@ -58,6 +62,7 @@ void handle_interrupts(struct CPU *cpu) {
       cpu_push(cpu, cpu->pc);
       cpu->pc = 0x0058;
       cpu_set_ie_flag(cpu, int_serial, false);
+      cpu->ime = true;
       return;
     }
 
@@ -65,6 +70,7 @@ void handle_interrupts(struct CPU *cpu) {
       cpu_push(cpu, cpu->pc);
       cpu->pc = 0x0060;
       cpu_set_ie_flag(cpu, int_joypad, false);
+      cpu->ime = true;
       return;
     }
   }

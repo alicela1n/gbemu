@@ -10,6 +10,7 @@ executable('gbemu',
            'src/rom.c',
            'src/memory.c',
            'src/linkport.c',
+           'src/interrupts.c',
            'src/log.c',
            install : true)
 
@@ -21,6 +22,7 @@ test_add = executable('test_add',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
@@ -32,6 +34,7 @@ test_adc = executable('test_adc',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
@@ -43,6 +46,7 @@ test_add16 = executable('test_add16',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
@@ -54,6 +58,7 @@ test_sub = executable('test_sub',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
@@ -65,6 +70,7 @@ test_sbc = executable('test_sbc',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
@@ -76,6 +82,7 @@ test_ld = executable('test_ld',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
@@ -87,6 +94,7 @@ test_jp = executable('test_jp',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
@@ -98,6 +106,7 @@ test_memory = executable('test_memory',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
@@ -109,6 +118,7 @@ test_flags = executable('test_flags',
                   'src/rom.c',
                   'src/memory.c',
                   'src/linkport.c',
+                  'src/interrupts.c',
                   'src/log.c',
                   'src/tests/unity.c')
 
